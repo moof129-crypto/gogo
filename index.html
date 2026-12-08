@@ -1453,14 +1453,14 @@ function buildDataSummary(){
 
 function getApiKey(){
   const hash=location.hash.slice(1);
-  if(hash&&hash.startsWith('AIza')) return hash;
+  if(hash&&(hash.startsWith('AIza')||hash.startsWith('AQ.'))) return hash;
   const el=document.getElementById('ai-apikey');
   return el?el.value.trim():'';
 }
 
 window.addEventListener('DOMContentLoaded',()=>{
   const hash=location.hash.slice(1);
-  if(hash&&hash.startsWith('AIza')){
+  if(hash&&(hash.startsWith('AIza')||hash.startsWith('AQ.'))){
     const el=document.getElementById('ai-apikey');
     if(el) el.value=hash;
     const wrap=document.getElementById('ai-apikey-wrap');
@@ -1510,7 +1510,7 @@ async function askAI(){
 let startAiHistory=[];
 function getStartApiKey(){
   const hash=location.hash.slice(1);
-  if(hash&&hash.startsWith('AIza')) return hash;
+  if(hash&&(hash.startsWith('AIza')||hash.startsWith('AQ.'))) return hash;
   const el=document.getElementById('start-ai-apikey')||document.getElementById('ai-apikey');
   return el?el.value.trim():'';
 }
